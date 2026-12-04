@@ -1,0 +1,32 @@
+# Backend API
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.2
+pydantic-settings==2.6.1
+python-multipart==0.0.17
+sqlalchemy==2.0.36
+reportlab==4.2.5
+python-dotenv==1.0.1
+
+# Research inference dependencies (CPU-oriented; WavLM/SER models download on first request)
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.6.1
+joblib==1.4.2
+librosa==0.10.2.post1
+soundfile==0.12.1
+PyWavelets==1.7.0
+h5py==3.12.1
+psutil==6.1.0
+matplotlib==3.9.2
+opensmile==2.5.0
+praat-parselmouth==0.4.5
+antropy==0.1.6
+nolds==0.5.2
+transformers==4.46.3
+huggingface-hub==0.26.2
+safetensors==0.4.5
+# Install CPU PyTorch from the official CPU wheel index (see README).
+torch==2.5.1
+torchaudio==2.5.1
