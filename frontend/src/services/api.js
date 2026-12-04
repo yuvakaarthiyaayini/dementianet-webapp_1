@@ -1,10 +1,13 @@
+
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL ||
+  'https://ctrl-earthquake-disciplinary-cartoons.trycloudflare.com'
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 60000,
+  timeout: 180000,
 })
 
 export async function getHealth() {
@@ -19,8 +22,7 @@ export async function getModelInfo() {
 
 export async function submitAudioForPrediction(file, onUploadProgress, filename) {
   const formData = new FormData()
-  // Uploaded Files already carry a name; recorded Blobs don't, so the
-  // caller (the microphone recording card) supplies one explicitly.
+
   if (filename) {
     formData.append('audio_file', file, filename)
   } else {
@@ -28,13 +30,13 @@ export async function submitAudioForPrediction(file, onUploadProgress, filename)
   }
 
   const { data } = await api.post('/predict', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
     onUploadProgress: (evt) => {
       if (onUploadProgress && evt.total) {
         onUploadProgress(Math.round((evt.loaded * 100) / evt.total))
       }
     },
   })
+
   return data
 }
 
