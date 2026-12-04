@@ -2,10 +2,16 @@ services:
   - type: web
     name: dementianet-backend
     runtime: python
-    plan: free
-    buildCommand: "pip install -r requirements.txt"
+    # The research inference stack (PyTorch + WavLM + SER) is memory- and
+    # disk-intensive. Do not deploy this on Render Free; select a paid instance.
+    plan: standard
+    buildCommand: "pip install --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple -r requirements.txt"
     startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
     healthCheckPath: /health
+    disk:
+      name: dementianet-model-cache
+      mountPath: /var/data
+      sizeGB: 10
     envVars:
       - key: CORS_ORIGINS
         sync: false
@@ -15,6 +21,10 @@ services:
         value: /tmp/dementianet_audio
       - key: REPORT_DIR
         value: /tmp/dementianet_reports
+      - key: MODEL_ARTIFACT_ROOT
+        value: /opt/render/project/src/backend/models
+      - key: HF_CACHE_DIR
+        value: /var/data/dementianet_model_cache
       - key: MAX_UPLOAD_SIZE_MB
         value: "25"
       - key: APP_ENV

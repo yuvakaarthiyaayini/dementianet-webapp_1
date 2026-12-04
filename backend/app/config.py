@@ -25,13 +25,13 @@ class Settings(BaseSettings):
     # .webm/.ogg are the typical output of the browser MediaRecorder API
     # used for live microphone recording; .m4a is included per spec for
     # broader upload compatibility.
-    allowed_audio_extensions: tuple = (".wav", ".mp3", ".flac", ".m4a", ".webm", ".ogg")
+    allowed_audio_extensions: tuple = (".wav", ".mp3", ".flac", ".m4a", ".ogg", ".aac", ".wma", ".opus")
 
     # Model metadata surfaced by /model-info. Flip to False and update
     # inference_mode once a real model is wired into inference_service.py.
-    mock_mode: bool = True
-    model_name: str = "DementiaNet Demo Model"
-    model_version: str = "0.1.0-demo"
+    mock_mode: bool = False
+    model_name: str = "DementiaNet Research Candidate Models"
+    model_version: str = "research-bundles-2026-12-03"
 
     @property
     def cors_origin_list(self) -> list[str]:
