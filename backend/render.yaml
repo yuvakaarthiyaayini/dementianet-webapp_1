@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: dementianet-backend
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: AUDIO_TEMP_DIR
+        value: /tmp/dementianet_audio
+      - key: REPORT_DIR
+        value: /tmp/dementianet_reports
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "25"
+      - key: APP_ENV
+        value: production
