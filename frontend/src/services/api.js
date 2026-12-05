@@ -1,13 +1,14 @@
 
 import axios from 'axios'
 
-const API_BASE_URL =
+const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  'https://ctrl-earthquake-disciplinary-cartoons.trycloudflare.com'
+  'https://interested-aspects-little-alot.trycloudflare.com'
+).replace(/\/+$/, '')
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 180000,
+  timeout: 600000, // 10 minutes for AI inference
 })
 
 export async function getHealth() {
