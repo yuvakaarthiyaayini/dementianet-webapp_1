@@ -3,7 +3,7 @@ import axios from 'axios'
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ||
-  'https://interested-aspects-little-alot.trycloudflare.com'
+  'https://revisions-participating-concerts-rebecca.trycloudflare.com'
 ).replace(/\/+$/, '')
 
 export const api = axios.create({
